@@ -109,6 +109,13 @@
   show(0);
 
   /* ---------- 3. Header heartbeat: a ring buffer of samples, same idea as Cube's ECG line ---------- */
+  /* Three states:
+       CALM     no music. The heart rate drifts up and down slowly, like breathing.
+       SYNCING  music is playing. The heart rate glides toward the tempo of the music, taking its time.
+       SYNCED   it has reached the tempo of the music and holds it, with each beat landing on a kick,
+                until the music stops. Then it relaxes back to CALM.
+     The tempo comes from the music player (window.siteVitals.bpm, set by player.js). */
+  var vitals = window.siteVitals = window.siteVitals || {};
   var canvas = document.getElementById("ecg");
   var ctx = canvas.getContext("2d");
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -116,11 +123,19 @@
   canvas.width = W * dpr; canvas.height = H * dpr;
   ctx.scale(dpr, dpr);
 
+  var elBpm = document.getElementById("bpm");
+  var elWrap = document.querySelector(".vitals");
+  var elLabel = document.querySelector(".bpm i");
+
   var N = 90;                               // samples kept, newest overwrites oldest
   var ring = new Array(N).fill(0);
   var head = 0;
-  var SAMPLES_PER_BEAT = 50;
-  var tick = 0;
+  var DT = 1 / 60;                          // 60 samples a second
+  var REST = 72;                            // resting heart rate
+  var R_AT = 0.245;                         // where the tall spike sits inside one heartbeat
+  var phase = 0;                            // 0 to 1 through the current heartbeat
+  var base = REST;                          // heart rate without the breathing wobble
+  var bpm = REST, clock = 0, lockTime = 0, synced = false, music = 0;
 
   function tri(p, a, b, c, h) {             // a small triangle spike between a and c, peak at b
     if (p < a || p > c) return 0;
@@ -130,38 +145,80 @@
     var v = 0;
     if (p < 0.12) v += 0.10 * Math.sin(Math.PI * p / 0.12);                 // P wave
     v += tri(p, 0.17, 0.19, 0.21, -0.18);                                   // Q
-    v += tri(p, 0.21, 0.245, 0.28, 1.0);                                    // R spike
+    v += tri(p, 0.21, R_AT, 0.28, 1.0);                                     // R spike
     v += tri(p, 0.28, 0.31, 0.34, -0.3);                                    // S
     if (p > 0.45 && p < 0.65) v += 0.24 * Math.sin(Math.PI * (p - 0.45) / 0.2); // T wave
     return v;
   }
-  function push() {
-    ring[head] = beat((tick % SAMPLES_PER_BEAT) / SAMPLES_PER_BEAT);
+  function step() {                         // one sample, 1/60 of a second
+    clock += DT;
+    music = vitals.bpm || 0;
+
+    if (music) {
+      base += (music - base) * (1 - Math.exp(-DT / (synced ? 0.4 : 2.4)));  // a slow glide, then it settles
+      lockTime = Math.abs(music - base) < 0.4 ? Math.min(lockTime + DT, 2) : 0;
+      synced = lockTime > 0.6;               // close enough for a moment: it counts as synced
+    } else {
+      base += (REST - base) * (1 - Math.exp(-DT / 2.6));
+      lockTime = 0; synced = false;
+    }
+
+    // the breathing wobble fades out as the heart rate closes in on the music
+    var closeness = music ? Math.max(0, Math.min(1, 1 - Math.abs(music - base) / Math.max(1, music - REST))) : 0;
+    var breath = Math.sin(2 * Math.PI * clock / 5.5);                        // one breath about every 5.5 s
+    var wobble = (3.2 * breath + 1.2 * Math.sin(2 * Math.PI * clock / 13.1)) * (1 - closeness * closeness);
+    bpm = synced ? music : base + wobble;
+
+    phase += bpm / 3600;                    // beats per sample
+    if (synced && vitals.time) {
+      // line each heartbeat up with a kick: nudge the phase toward where the kick says it should be
+      var tm = vitals.time();
+      if (tm >= 0) {
+        var kick = ((tm - vitals.grid) * music / 60) % 1;
+        if (kick < 0) kick += 1;
+        var err = (kick + R_AT) % 1 - phase % 1;
+        err -= Math.round(err);              // shortest way around the circle
+        phase += err * 0.03;
+        vitals.phaseError = err;
+      }
+    }
+    phase -= Math.floor(phase);
+
+    var size = 1 + 0.07 * breath * (1 - closeness);                          // the spike swells a little with each breath
+    ring[head] = beat(phase) * size + 0.05 * breath * (1 - closeness);       // and the baseline rises and falls
     head = (head + 1) % N;
-    tick++;
   }
   function draw() {
     ctx.clearRect(0, 0, W, H);
-    ctx.strokeStyle = "#4fd8f0";
+    ctx.strokeStyle = synced ? "#62f0a8" : music ? "#f0b040" : "#4fd8f0";    // green when locked, amber while syncing
     ctx.lineWidth = 1.5;
     ctx.beginPath();
     for (var i = 0; i < N; i++) {
       var v = ring[(head + i) % N];
       var x = (i / (N - 1)) * W;
-      var y = H * 0.72 - v * H * 0.6;
+      var y = H * 0.74 - v * H * 0.5;
       if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.stroke();
   }
+  function updateReadout() {
+    var shown = Math.round(bpm);
+    if (elBpm.textContent !== String(shown)) elBpm.textContent = shown;
+    var word = synced ? "SYNCED" : music ? "SYNCING" : "CALM";
+    if (elLabel.textContent !== word) elLabel.textContent = word;
+    elWrap.classList.toggle("is-syncing", !synced && !!music);
+    elWrap.classList.toggle("is-synced", synced);
+  }
 
-  for (var k = 0; k < N + 20; k++) push();
+  for (var k = 0; k < N + 20; k++) step();
   draw();
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (!reduce) {
-    var last = performance.now(), acc = 0;
+    var last = performance.now(), acc = 0, readoutAt = 0;
     (function loop(now) {
-      acc += now - last; last = now;
-      while (acc >= 1000 / 60) { push(); acc -= 1000 / 60; }   // 60 samples a second, 50 per beat is about 72 BPM
+      acc += Math.min(now - last, 100); last = now;
+      while (acc >= 1000 / 60) { step(); acc -= 1000 / 60; }
+      if (now - readoutAt > 200) { updateReadout(); readoutAt = now; }
       draw();
       requestAnimationFrame(loop);
     })(last);
