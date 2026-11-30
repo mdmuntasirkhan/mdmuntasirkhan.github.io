@@ -167,6 +167,7 @@
       ctx.suspend();
       setState("paused", "PAUSED");
       cancelAnimationFrame(raf);
+      settle();
     } else if (state === "paused") {
       ctx.resume();
       setState("playing", elapsed() < riserLen ? "RISER" : "BEAT");
@@ -270,7 +271,26 @@
       }
     }
   }
+  // When the music pauses the analyser freezes, so the bars would stay where they were.
+  // This lets the last frame fade out on its own: bars sink slowly, the scope line flattens.
+  var fq = null, wv = null, settleRaf = 0;
+  function settle() {
+    cancelAnimationFrame(settleRaf);
+    if (!fq) { drawIdle(); return; }
+    (function fade() {
+      if (state === "playing" || state === "loading") return;
+      var i, loud = 0;
+      for (i = 0; i < fq.length; i++) { fq[i] = Math.floor(fq[i] * 0.97); if (fq[i] > loud) loud = fq[i]; }
+      for (i = 0; i < wv.length; i++) wv[i] = 128 + Math.round((wv[i] - 128) * 0.9);
+      fitCanvas(cvScope); fitCanvas(cvEq);
+      drawScope(wv, false);
+      drawEq(fq);
+      if (loud > 1 || peaks.some(function (v) { return v > 0.3; })) settleRaf = requestAnimationFrame(fade);
+      else drawIdle();                    // all the way down: stay there until the music plays again
+    })();
+  }
   function drawIdle() {
+    cancelAnimationFrame(settleRaf);
     sizeCanvas();
     peaks.fill(0);
     drawScope(null, false);
@@ -279,9 +299,10 @@
 
   function loop() {
     cancelAnimationFrame(raf);
+    cancelAnimationFrame(settleRaf);
     sizeCanvas();
-    var freq = new Uint8Array(analyser.frequencyBinCount);
-    var wave = new Uint8Array(analyser.fftSize);
+    var freq = fq = new Uint8Array(analyser.frequencyBinCount);
+    var wave = wv = new Uint8Array(analyser.fftSize);
     (function tick() {
       if (state !== "playing") return;
       fitCanvas(cvScope); fitCanvas(cvEq);
