@@ -6,6 +6,7 @@
   <title>Muntasir Khan Game Programmer Portfolio</title>
   <meta name="description" content="Portfolio of Md Muntasir Khan, a game programming student at Humber College. C++, OpenGL, GLSL, HLSL and Unreal Engine 5.">
   <meta name="theme-color" content="#04070b">
+  <link rel="icon" type="image/png" href="favicon-64.png">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="stylesheet" href="css/style.css">
@@ -238,12 +239,27 @@
         <h2>CONTACT</h2>
         <p>Open to game programming internship and co-op roles.</p>
       </header>
-      <dl class="contact">
-        <div><dt>Email</dt><dd>md.muntasir.khan@hotmail.com</dd></div>
-        <div><dt>GitHub</dt><dd><a href="https://github.com/mdmuntasirkhan">github.com/mdmuntasirkhan</a></dd></div>
-        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mdmuntasirkhan99/">linkedin.com/in/mdmuntasirkhan99</a></dd></div>
-        <div><dt>ArtStation</dt><dd><a href="https://artstation.com/muntasirkhan">artstation.com/muntasirkhan</a></dd></div>
-      </dl>
+      <ul class="contact-icons">
+        <li><a class="ci" href="https://github.com/mdmuntasirkhan" aria-label="GitHub" title="GitHub"><img src="img/icon-github-white.png" alt=""></a></li>
+        <li><a class="ci" href="https://www.linkedin.com/in/mdmuntasirkhan99/" aria-label="LinkedIn" title="LinkedIn"><img src="img/icon-linkedin.png" alt=""></a></li>
+        <li><a class="ci" href="https://artstation.com/muntasirkhan" aria-label="ArtStation" title="ArtStation"><img src="img/icon-artstation.png" alt=""></a></li>
+        <li><button class="ci" type="button" id="mail-open" aria-label="Send me a message" title="Send me a message"><img src="img/logo-email.png" alt=""></button></li>
+      </ul>
+
+      <dialog id="mail-dialog" class="mail" aria-labelledby="mail-title">
+        <form id="mail-form" method="dialog" novalidate>
+          <div class="mail-head">
+            <h3 id="mail-title">SEND ME A MESSAGE</h3>
+            <button type="button" class="mail-x" id="mail-close" aria-label="Close">CLOSE</button>
+          </div>
+          <label>Your name<input name="name" type="text" autocomplete="name" required></label>
+          <label>Your email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Message<textarea name="message" rows="5" required></textarea></label>
+          <input type="text" name="botcheck" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+          <p class="mail-status" id="mail-status" role="status" aria-live="polite"></p>
+          <button type="submit" class="btn primary" id="mail-send">SEND</button>
+        </form>
+      </dialog>
     </section>
   </main>
 
@@ -298,5 +314,6 @@
 
   <script src="js/main.js"></script>
   <script src="js/player.js"></script>
+  <script src="js/contact.js"></script>
 </body>
 </html>

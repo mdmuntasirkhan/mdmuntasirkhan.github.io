@@ -278,3 +278,22 @@ code { font-family: var(--font-body); color: var(--mint); }
   html { scroll-behavior: auto; }
   .br, .lock-tag { transition: none; }
 }
+
+/* ---------- contact: icon buttons and the message window ---------- */
+.contact-icons { list-style: none; padding: 0; margin: 0 0 3.5rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+.ci { display: flex; align-items: center; justify-content: center; width: 4.6rem; height: 4.6rem; padding: 0; background: var(--panel); border: 1px solid var(--line); cursor: pointer; transition: border-color .15s, transform .15s; }
+.ci:hover, .ci:focus-visible { border-color: var(--teal); transform: translateY(-2px); }
+.ci img { height: 2.4rem; width: auto; max-width: 2.6rem; object-fit: contain; display: block; }
+.mail { width: min(34rem, calc(100vw - 2rem)); padding: 1.4rem; background: var(--panel); color: var(--text); border: 1px solid var(--teal); }
+.mail::backdrop { background: rgba(2, 4, 8, .78); }
+.mail-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.mail-head h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; letter-spacing: .08em; }
+.mail-x { background: none; border: 1px solid var(--line); color: var(--dim); font: inherit; font-size: .8rem; letter-spacing: .1em; padding: .3rem .7rem; cursor: pointer; }
+.mail-x:hover, .mail-x:focus-visible { color: var(--text); border-color: var(--teal); }
+.mail label { display: block; color: var(--dim); text-transform: uppercase; letter-spacing: .1em; font-size: .78rem; margin-bottom: .9rem; }
+.mail input, .mail textarea { display: block; width: 100%; margin-top: .3rem; padding: .6rem .7rem; background: var(--ink); color: var(--text); border: 1px solid var(--line); font: inherit; text-transform: none; letter-spacing: 0; }
+.mail input:focus, .mail textarea:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+.mail .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.mail-status { min-height: 1.4em; margin-bottom: .6rem; color: var(--dim); }
+.mail-status.ok { color: var(--mint); }
+.mail-status.bad { color: var(--red); }
