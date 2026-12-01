@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="favicon-64.png">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 </head>
 <body>
   <a class="skip" href="#targets">Skip to projects</a>
@@ -217,9 +217,9 @@
         <div>
           <h3>REELS</h3>
           <ul class="dj-list">
-            <li><span class="play" aria-hidden="true">&#9654;</span><div><a href="https://www.instagram.com/reel/DfA45dXxBGO/">Krishno</a><span class="m">Bangla and house remix</span></div></li>
-            <li><span class="play" aria-hidden="true">&#9654;</span><div><a href="https://www.instagram.com/reel/DbT-IX_xwu7/">Mixing and Good Vibes Only</a><span class="m">5 minute House and Techno mix, July 2026</span></div></li>
-            <li><span class="play" aria-hidden="true">&#9654;</span><div><a href="https://www.instagram.com/reel/Da3He5WROSN/">Ya Ali</a><span class="m">Bollywood and house remix, July 2026</span></div></li>
+            <li><span class="play" aria-hidden="true">&#9654;</span><div><a href="https://www.instagram.com/reel/DfA45dXxBGO/">Krishno</a><span class="m">Bangla and house remix, on Instagram</span></div></li>
+            <li><span class="play" aria-hidden="true">&#9654;</span><div><a href="https://www.instagram.com/reel/DbT-IX_xwu7/">Mixing and Good Vibes Only</a><span class="m">5 minute House and Techno mix, July 2026, on Instagram</span></div></li>
+            <li><span class="play" aria-hidden="true">&#9654;</span><div><a href="https://www.instagram.com/reel/Da3He5WROSN/">Ya Ali</a><span class="m">Bollywood and house remix, July 2026, on Instagram</span></div></li>
           </ul>
         </div>
         <div>
@@ -245,6 +245,23 @@
         <li><a class="ci" href="https://artstation.com/muntasirkhan" aria-label="ArtStation" title="ArtStation"><img src="img/icon-artstation.png" alt=""></a></li>
         <li><button class="ci" type="button" id="mail-open" aria-label="Send me a message" title="Send me a message"><img src="img/logo-email.png" alt=""></button></li>
       </ul>
+
+      <dialog id="addr-dialog" class="mail" aria-labelledby="addr-title">
+        <div class="mail-head">
+          <h3 id="addr-title">MY EMAIL</h3>
+          <button type="button" class="mail-x" id="addr-close" aria-label="Close">CLOSE</button>
+        </div>
+        <label for="addr-field">Email address</label>
+        <div class="mail-addr">
+          <input id="addr-field" type="text" readonly value="">
+          <button type="button" class="btn primary" id="addr-copy">COPY</button>
+        </div>
+        <p class="mail-status" id="addr-status" role="status" aria-live="polite"></p>
+        <div class="mail-actions">
+          <a class="btn" id="addr-open" href="#">OPEN IN EMAIL APP</a>
+        </div>
+        <p class="mail-note">No email app on this device? Copy the address and paste it into Gmail, Outlook or any other mail you use.</p>
+      </dialog>
 
       <dialog id="mail-dialog" class="mail" aria-labelledby="mail-title">
         <form id="mail-form" method="dialog" novalidate>
@@ -312,8 +329,8 @@
     </div>
   </aside>
 
-  <script src="js/main.js?v=3"></script>
-  <script src="js/player.js?v=3"></script>
-  <script src="js/contact.js?v=3"></script>
+  <script src="js/main.js?v=4"></script>
+  <script src="js/player.js?v=4"></script>
+  <script src="js/contact.js?v=4"></script>
 </body>
 </html>

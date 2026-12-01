@@ -176,9 +176,16 @@ code { font-family: var(--font-body); color: var(--mint); }
 .dj-lists h3 { margin-bottom: .8rem; }
 .dj-list { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
 .dj-list li { display: grid; grid-template-columns: 56px 1fr; gap: .9rem; align-items: center; padding: .6rem 0; border-bottom: 1px solid var(--line); }
-.dj-list li:has(.play) { grid-template-columns: 1.5rem 1fr; }
+.dj-list li:has(.play) { grid-template-columns: 56px 1fr; }
 .dj-list img { width: 56px; height: 56px; object-fit: cover; border: 1px solid var(--line); }
-.dj-list .play { color: var(--teal); font-size: .9rem; text-align: center; }
+.dj-list .play { width: 56px; height: 56px; display: grid; place-items: center; color: var(--teal); font-size: 1.1rem; border: 1px solid var(--line); background: var(--ink); transition: background .15s, color .15s; }
+/* the whole row is one link, so the play tile and the cover both work */
+.dj-list li { position: relative; transition: background .15s; }
+.dj-list li:hover { background: rgba(79, 216, 240, .05); }
+.dj-list li:hover .play { background: var(--teal); color: var(--ink); }
+.dj-list a::after { content: ""; position: absolute; inset: 0; }
+.dj-list a:focus-visible { outline: none; }
+.dj-list a:focus-visible::after { outline: 2px solid var(--teal); outline-offset: -2px; }
 .dj-list a { display: block; font-size: 1.1rem; }
 .dj-list .m { display: block; color: var(--dim); font-size: .82rem; margin-top: .1rem; }
 @media (max-width: 900px) { .dj-lists { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } }
@@ -297,3 +304,10 @@ code { font-family: var(--font-body); color: var(--mint); }
 .mail-status { min-height: 1.4em; margin-bottom: .6rem; color: var(--dim); }
 .mail-status.ok { color: var(--mint); }
 .mail-status.bad { color: var(--red); }
+
+/* ---------- contact: address window, for people with no email app ---------- */
+.mail-addr { display: flex; gap: .6rem; margin: .4rem 0 1rem; }
+.mail-addr input { flex: 1; min-width: 0; margin: 0; font-size: 1rem; }
+.mail-actions { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
+.mail-actions .btn { font: inherit; cursor: pointer; }
+.mail-note { color: var(--dim); font-size: .85rem; margin-top: .9rem; }

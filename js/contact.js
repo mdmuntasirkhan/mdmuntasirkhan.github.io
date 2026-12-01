@@ -2,7 +2,7 @@
    The email address is not written in the page. It is put together here only when someone clicks.
    If ACCESS_KEY is filled in, the envelope opens a message window and the message is sent to the
    address behind that key, so the visitor never sees the address.
-   If ACCESS_KEY is empty, the envelope opens the visitor's own email app instead. */
+   If ACCESS_KEY is empty, the envelope opens a small window with the address and a COPY button. */
 (function () {
   "use strict";
   var ACCESS_KEY = "";                                  // paste your Web3Forms access key between the quotes
@@ -17,11 +17,33 @@
 
   function say(text, kind) { status.textContent = text; status.className = "mail-status" + (kind ? " " + kind : ""); }
 
+  /* The address window: shows the address, with a copy button, for people who have no email app. */
+  var addrDlg = document.getElementById("addr-dialog");
+  var addrField = document.getElementById("addr-field");
+  var addrStatus = document.getElementById("addr-status");
+  function showAddress() {
+    var addr = ADDRESS.join("@");                       // only put together now, on the click
+    addrField.value = addr;
+    document.getElementById("addr-open").setAttribute("href", "mailto:" + addr);
+    addrStatus.textContent = ""; addrStatus.className = "mail-status";
+    if (typeof addrDlg.showModal === "function") addrDlg.showModal(); else window.location.href = "mailto:" + addr;
+    addrField.focus(); addrField.select();
+  }
+  document.getElementById("addr-copy").addEventListener("click", function () {
+    var done = function (ok) {
+      addrStatus.textContent = ok ? "Copied." : "Select the address and press Ctrl+C.";
+      addrStatus.className = "mail-status " + (ok ? "ok" : "bad");
+    };
+    addrField.focus(); addrField.select();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(addrField.value).then(function () { done(true); }, function () { done(document.execCommand && document.execCommand("copy")); });
+    } else { done(document.execCommand && document.execCommand("copy")); }
+  });
+  document.getElementById("addr-close").addEventListener("click", function () { addrDlg.close(); });
+  addrDlg.addEventListener("click", function (e) { if (e.target === addrDlg) addrDlg.close(); });
+
   openBtn.addEventListener("click", function () {
-    if (!ACCESS_KEY || typeof dlg.showModal !== "function") {
-      window.location.href = "mailto:" + ADDRESS.join("@");
-      return;
-    }
+    if (!ACCESS_KEY || typeof dlg.showModal !== "function") { showAddress(); return; }
     say("");
     dlg.showModal();
     form.elements.name.focus();
