@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="favicon-64.png">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
 </head>
 <body>
   <a class="skip" href="#targets">Skip to projects</a>
@@ -135,13 +135,35 @@
         </div>
       </article>
 
-      <!-- ARCHIVE -->
-      <article class="archive">
-        <h3>ARCHIVE</h3>
-        <div class="arch-row">
-          <div class="arch-name">Fake OS Desktop Simulation</div>
-          <div class="arch-meta">Humber College project / March to April 2026 / Unreal Engine, Blueprints</div>
-          <p>Built a Windows 98-style desktop simulation in Unreal Engine using Blueprints only, featuring a password-protected lock screen, a fake camera app that shows a funny ape picture when you take a photo, and a fake search engine/browser.</p>
+<!-- FAKE OS -->
+      <article class="target" data-gallery>
+        <div class="viewer">
+          <figure class="feed" data-lock>
+            <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br bb"></span>
+            <span class="lock-tag">AF LOCK</span>
+            <img class="main" src="img/fakeos-laptop.webp" width="1600" height="900" alt="The Fake OS laptop on a picnic table next to a katana, showing the Enter Password lock screen and a press F to interact prompt.">
+            <figcaption class="cap">Interactable 3D laptop with the password lock screen</figcaption>
+          </figure>
+          <div class="thumbs" role="group" aria-label="Fake OS screenshots">
+            <button type="button" aria-pressed="true" data-src="img/fakeos-laptop.webp" data-alt="The Fake OS laptop on a picnic table next to a katana, showing the Enter Password lock screen and a press F to interact prompt." data-cap="Interactable 3D laptop with the password lock screen"><img src="img/fakeos-laptop.webp" alt="" width="160" height="90"></button>
+            <button type="button" aria-pressed="false" data-src="img/fakeos-login.webp" data-alt="The Unreal Engine widget editor showing the login screen with a cartoon gopher picture, an Enter Password box, a green Log In button, a red Wrong Password message and a Log Off button." data-cap="Login screen: Enter Password, with a Wrong Password message"><img src="img/fakeos-login.webp" alt="" width="160" height="94"></button>
+            <button type="button" aria-pressed="false" data-src="img/fakeos-desktop.webp" data-alt="The Unreal Engine widget editor showing the desktop layout with icons, a start button and a clock." data-cap="The desktop: app icons, start button and clock"><img src="img/fakeos-desktop.webp" alt="" width="160" height="92"></button>
+            <button type="button" aria-pressed="false" data-src="img/fakeos-voogle.webp" data-alt="The Unreal Engine widget editor showing the Voogle search page with a pixel logo, a Voogle Search button and an I am Feeling unLucky button." data-cap="Voogle, my fake search engine"><img src="img/fakeos-voogle.webp" alt="" width="160" height="90"></button>
+            <button type="button" aria-pressed="false" data-src="img/fakeos-camera.webp" data-alt="The fake desktop with the IBM PC Camera window open, showing the text Please look at the Camera." data-cap="IBM camera app, waiting for you to look at it"><img src="img/fakeos-camera.webp" alt="" width="160" height="90"></button>
+            <button type="button" aria-pressed="false" data-src="img/fakeos-ape.webp" data-alt="The fake desktop covered by a funny photo of an ape holding its head, the result of taking a photo with the camera app." data-cap="The prank: the camera shows a funny ape picture"><img src="img/fakeos-ape.webp" alt="" width="160" height="90"></button>
+            <button type="button" aria-pressed="false" data-src="img/fakeos-bsod.webp" data-alt="A fake Windows blue screen of death with a stop error message." data-cap="Fake blue screen, shown by one of the apps when you open it"><img src="img/fakeos-bsod.webp" alt="" width="160" height="90"></button>
+          </div>
+        </div>
+
+        <div class="info">
+          <h3>FAKE OS DESKTOP</h3>
+          <dl class="readout">
+            <div><dt>Course</dt><dd>Humber College project, March to April 2026</dd></div>
+            <div><dt>Stack</dt><dd>Unreal Engine, Blueprints only</dd></div>
+            <div><dt>Apps</dt><dd>Lock screen, fake camera, fake browser, fake blue screen</dd></div>
+          </dl>
+          <p>A Windows 98-style desktop inside a game. You walk up to a 3D laptop, press F, and log in with a password. The desktop has a fake search engine called Voogle and a fake camera app that pranks you with a funny ape picture.</p>
+          <p>It is a simple joke too: open enough apps and one of them shows a fake blue screen.</p>
         </div>
       </article>
     </section>

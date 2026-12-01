@@ -116,7 +116,7 @@ code { font-family: var(--font-body); color: var(--mint); }
 .target { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem; margin-bottom: 4rem; align-items: start; }
 .target.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
 .target.flip .viewer { order: 2; }
-.thumbs { display: flex; gap: .6rem; margin-top: .8rem; overflow-x: auto; padding-bottom: .3rem; }
+.thumbs { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; padding-bottom: .3rem; }
 .thumbs button { flex: 0 0 auto; width: 96px; padding: 3px; background: var(--panel); border: 1px solid var(--line); cursor: pointer; }
 .thumbs button img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; opacity: .7; }
 .thumbs button:hover img { opacity: 1; }
