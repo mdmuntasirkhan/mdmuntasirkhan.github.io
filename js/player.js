@@ -116,7 +116,12 @@
     srcBeat.connect(analyser);
     srcBeat.start(start + riserLen);
     srcBeat.onended = function () {
-      if (state === "playing") finish();
+      // When the beat runs out, go back to the start and play it again (riser, drop, beat).
+      if (state === "playing") {
+        schedule();
+        setState("playing", "RISER");
+        elFill.style.width = "0%";
+      }
     };
 
     elTot.textContent = fmt(total);

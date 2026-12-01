@@ -62,7 +62,10 @@
       used: ["Not used in any project yet"] },
     { code: "GPU Prof", name: "GPU profiling", type: "Tools (RenderDoc, Unreal Insights)", want: true,
       body: "Not used yet. Learning to read a frame and find what costs time.",
-      used: ["Not used in any project yet"] }
+      used: ["Not used in any project yet"] },
+    { code: "FMOD", name: "FMOD", type: "Game audio engine", want: true,
+      body: "I have not used it myself yet. A teammate used it for the audio in Alpha Wing EX Remake. I am learning it now and I plan to use it in Cube.",
+      used: ["Alpha Wing EX Remake: used by a teammate", "Cube: planned, I am learning it for this"] }
   ];
   var TOTAL_CELLS = 32;
 
