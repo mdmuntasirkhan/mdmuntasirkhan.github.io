@@ -42,6 +42,23 @@
     yearEl.textContent = now > 2026 ? "2026 to " + now : "2026";
   }
 
+  /* ---------- 1d. DJ videos: press play and the clip plays where it sits, only one at a time ---------- */
+  var reels = document.querySelectorAll(".reel");
+  reels.forEach(function (reel) {
+    var video = reel.querySelector("video");
+    var btn = reel.querySelector(".reel-play");
+    if (!video || !btn) return;
+    btn.addEventListener("click", function () { video.play(); });
+    video.addEventListener("play", function () {
+      reel.classList.add("playing");
+      reels.forEach(function (other) {
+        if (other !== reel) { var v = other.querySelector("video"); if (v) v.pause(); }
+      });
+    });
+    video.addEventListener("pause", function () { reel.classList.remove("playing"); });
+    video.addEventListener("ended", function () { reel.classList.remove("playing"); });
+  });
+
   /* ---------- 2. Skill pack: a grid of items, red cells are skills I do not have yet ---------- */
   var SKILLS = [
     { code: "C++", name: "C++", type: "Language",

@@ -376,3 +376,113 @@ code { font-family: var(--font-body); color: var(--mint); }
 #fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .about-text p { margin: 0 0 1em; }
 .about-text p:last-child { margin: 0; }
+
+/* ---- Hover feedback: everything you can click lifts, grows a little and lights up ---- */
+.foot ul a, .foot-base a { display: inline-block; }
+.badge { transition: transform .16s ease; }
+@media (hover: hover) {
+  .btn, .thumbs button, .cell, .pl-btn, .pl-min, .mail-x, .board a, .qr-card, .qr-card img, .nav a, .brand, .foot ul a, .foot-base a, .dj-list .play, .pl-big svg {
+    transition: transform .16s ease, box-shadow .16s ease, border-color .15s, background .15s, color .15s, opacity .15s;
+  }
+  .btn:not(.off):hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 6px 18px rgba(79, 216, 240, .28); }
+  .btn.primary:hover { box-shadow: 0 6px 18px rgba(98, 240, 168, .3); }
+  .thumbs button { position: relative; }
+  .thumbs button:hover { transform: translateY(-2px) scale(1.07); z-index: 1; border-color: var(--teal); box-shadow: 0 6px 16px rgba(79, 216, 240, .25); }
+  .thumbs button[aria-pressed="true"]:hover { border-color: var(--mint); }
+  .cell { position: relative; }
+  .cell:not(.empty):hover { transform: scale(1.1); z-index: 2; box-shadow: 0 4px 14px rgba(79, 216, 240, .25); }
+  .pl-btn:hover, .pl-min:hover { transform: translateY(-1px) scale(1.06); }
+  .mail-x:hover { transform: scale(1.05); }
+  .board a { position: relative; }
+  .board a:hover { box-shadow: inset 0 0 0 1px var(--teal), 0 0 18px rgba(79, 216, 240, .12); }
+  .board a:hover .badge { transform: scale(1.08); }
+  .qr-card:hover, .qr-card:focus-visible { transform: translateY(-3px) scale(1.02); box-shadow: 0 8px 22px rgba(98, 240, 168, .18); }
+  .qr-card:hover img { transform: scale(1.05); }
+  .nav a:hover { transform: translateY(-1px); }
+  .brand:hover { transform: scale(1.03); transform-origin: left center; }
+  .foot ul a:hover, .foot-base a:hover { transform: translateX(3px); }
+  .dj-list li:hover .play { transform: scale(1.08); }
+  #pl-screen:hover .pl-big svg { transform: scale(1.1); }
+  .btn:not(.off):active, .thumbs button:active, .qr-card:active, .pl-btn:active, .ci:active { transform: scale(.97); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .thumbs button, .cell, .pl-btn, .pl-min, .mail-x, .board a, .qr-card, .qr-card img, .nav a, .brand, .foot ul a, .foot-base a, .dj-list .play, .pl-big svg, .badge, .ci { transition: none !important; transform: none !important; }
+}
+
+/* ---- DJ: one list of tracks now, and logos on the Find me boxes ---- */
+.dj-lists { grid-template-columns: minmax(0, 1fr); }
+.qr-text b { display: flex; align-items: center; gap: .55rem; }
+.qr-card .qr-logo { width: auto; height: 1.35rem; max-width: none; display: block; flex: none; border-radius: .25rem; }
+
+/* ---- DJ videos: three tall clips under the photo, each plays where it sits ---- */
+.reels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0 0 2.5rem; }
+.reel { margin: 0; }
+.reel-frame { position: relative; aspect-ratio: 9 / 16; background: var(--ink); border: 1px solid var(--line); }
+.reel video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--ink); }
+.reel-play { position: absolute; inset: 0; margin: auto; width: 54px; height: 54px; display: grid; place-items: center; padding: 0; color: var(--mint); background: rgba(4, 7, 11, .78); border: 2px solid var(--mint); border-radius: 50%; cursor: pointer; transition: transform .16s ease, background .15s, color .15s; }
+.reel-play svg { width: 22px; height: 22px; fill: currentColor; margin-left: 3px; }
+.reel-play:hover, .reel-play:focus-visible { background: var(--mint); color: var(--ink); transform: scale(1.1); }
+.reel.playing .reel-play { display: none; }
+.reel figcaption { display: grid; gap: .1rem; margin-top: .45rem; font-size: .8rem; color: var(--dim); line-height: 1.35; }
+.reel figcaption b { font-weight: normal; font-size: .95rem; color: var(--text); }
+@media (max-width: 900px) { .reels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.btn.btn-icon { display: inline-flex; align-items: center; justify-content: center; padding: .45rem; line-height: 0; }
+.btn.btn-icon img { width: 1.8rem; height: 1.8rem; border-radius: .3rem; display: block; }
+@media (prefers-reduced-motion: reduce) { .reel-play { transition: none; transform: none !important; } }
+
+/* SoundCloud button: brand orange with the white logo */
+.btn.btn-sc { display: inline-flex; align-items: center; justify-content: center; padding: .85rem 1.6rem; background: #ff5500; border: 1px solid #ff5500; border-radius: 4px; }
+.btn.btn-sc img { display: block; height: 28px; width: auto; }
+.btn.btn-sc:hover { background: #ff7233; border-color: #ff7233; color: #fff; }
+@media (hover: hover) { .btn.btn-sc:hover { box-shadow: 0 6px 18px rgba(255, 85, 0, .4); } }
+
+/* Find me: each brand shows its own logo on its own colour */
+.qr-card .brand-badge { flex: none; display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; min-width: 11.5rem; max-width: 100%; height: 3rem; padding: 0 .9rem; justify-self: start; border-radius: 4px; }
+.qr-card .brand-badge img { width: auto; max-width: none; border-radius: 0; display: block; }
+.bb-instagram { background: linear-gradient(45deg, #feda75 0%, #fa7e1e 25%, #d62976 50%, #962fbf 75%, #4f5bd5 100%); }
+.bb-soundcloud { background: #ff5500; }
+.bb-discord { background: #5865f2; }
+.bb-instagram img { height: 30px; }
+.bb-soundcloud img { height: 22px; }
+.bb-discord img { height: 28px; }
+@media (max-width: 700px) { .qr-card .brand-badge img { display: block; } }
+
+/* DJ player button: a glowing ring like a CDJ. Orange with CUE when paused, green with play/pause when playing. */
+#pl-play.ring { width: 56px; height: 56px; position: relative; border-radius: 50%; border: 4px solid #ffa31a; background: transparent; color: #fff; box-shadow: 0 0 12px rgba(255, 163, 26, .55), inset 0 0 10px rgba(255, 163, 26, .22); transition: border-color .15s, box-shadow .15s, transform .15s; }
+#pl-play.ring::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .16); pointer-events: none; }
+#pl-play.ring:hover { background: transparent; color: #fff; border-color: #ffb83d; box-shadow: 0 0 18px rgba(255, 163, 26, .8), inset 0 0 12px rgba(255, 163, 26, .3); }
+#pl-play.ring .ico-play { display: block; font-size: .8rem; font-weight: 700; letter-spacing: .06em; line-height: 1; }
+#pl-play.ring .ico-pause { width: 30px; height: 16px; fill: currentColor; }
+.player[data-state="playing"] #pl-play.ring, .player[data-state="loading"] #pl-play.ring { border-color: #2bf06a; box-shadow: 0 0 12px rgba(43, 240, 106, .55), inset 0 0 10px rgba(43, 240, 106, .22); }
+.player[data-state="playing"] #pl-play.ring:hover, .player[data-state="loading"] #pl-play.ring:hover { border-color: #5cff8f; box-shadow: 0 0 18px rgba(43, 240, 106, .8), inset 0 0 12px rgba(43, 240, 106, .3); }
+.player[data-state="loading"] #pl-play.ring .ico-play { display: none; }
+.player[data-state="loading"] #pl-play.ring .ico-pause { display: block; }
+#pl-play.ring:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.player.min #pl-play.ring { width: 46px; height: 46px; border-width: 3px; }
+.player.min #pl-play.ring::after { inset: 4px; }
+.player.min #pl-play.ring .ico-pause { width: 24px; height: 13px; }
+#pl-play.ring .ico-pause { display: none; }
+.player[data-state="playing"] #pl-play.ring .ico-play { display: none; }
+.player[data-state="playing"] #pl-play.ring .ico-pause { display: block; }
+
+/* Same ring look for the other round buttons */
+.pl-big .ring-cue { display: grid; place-items: center; width: 56px; height: 56px; position: relative; border-radius: 50%; border: 4px solid #ffa31a; background: rgba(4, 7, 11, .25); color: #fff; font-size: .8rem; font-weight: 700; letter-spacing: .06em; box-shadow: 0 0 12px rgba(255, 163, 26, .55), inset 0 0 10px rgba(255, 163, 26, .22); transition: border-color .15s, box-shadow .15s, transform .15s; }
+.pl-big .ring-cue::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .16); }
+#pl-screen:hover .pl-big .ring-cue { border-color: #ffb83d; box-shadow: 0 0 18px rgba(255, 163, 26, .8), inset 0 0 12px rgba(255, 163, 26, .3); }
+@media (hover: hover) { #pl-screen:hover .pl-big .ring-cue { transform: scale(1.08); } }
+
+.reel-play { width: 68px; height: 68px; border: 4px solid #ffa31a; background: rgba(4, 7, 11, .2); color: #fff; box-shadow: 0 0 14px rgba(255, 163, 26, .6), inset 0 0 10px rgba(255, 163, 26, .22); transition: transform .16s ease, border-color .15s, box-shadow .15s; }
+.reel-play::after { content: ""; position: absolute; inset: 6px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .16); pointer-events: none; }
+.reel-play svg { width: 26px; height: 26px; margin-left: 4px; }
+.reel-play:hover, .reel-play:focus-visible { background: rgba(4, 7, 11, .2); color: #fff; border-color: #ffb83d; box-shadow: 0 0 20px rgba(255, 163, 26, .85), inset 0 0 12px rgba(255, 163, 26, .3); transform: scale(1.08); }
+.reel-play:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.pl-btn.ring-sm { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #9fb6c8; background: transparent; color: #cfe2ee; box-shadow: 0 0 8px rgba(159, 182, 200, .35); transition: border-color .15s, box-shadow .15s, color .15s, transform .15s; }
+.pl-btn.ring-sm svg { width: 18px; height: 18px; }
+.pl-btn.ring-sm:hover { background: transparent; color: #fff; border-color: #d6e8f4; box-shadow: 0 0 14px rgba(159, 182, 200, .6); }
+.pl-btn.ring-sm:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* player: smaller oscilloscope, bigger equalizer */
+.pl-main { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); }
+.player.min .pl-main { grid-template-columns: auto minmax(0, .7fr) minmax(0, 1.3fr) auto auto; }
+@media (max-width: 640px) { .pl-main { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); } .player.min .pl-main { grid-template-columns: auto minmax(0, .85fr) minmax(0, 1.15fr) auto auto; } }
