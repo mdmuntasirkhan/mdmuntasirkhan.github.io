@@ -302,6 +302,22 @@
     drawEq(null);
   }
 
+  // Hands the same 36 bar levels the equalizer uses, plus the loudness of the scope line,
+  // to the rest of the page (the edge glow reads these from window.siteVitals).
+  function shareLevels(freq, wave) {
+    var bands = vitals.bands || (vitals.bands = new Array(BARS).fill(0));
+    var hz = ctx.sampleRate / analyser.fftSize, lo = 40, hi = 14000;
+    for (var b = 0; b < BARS; b++) {
+      var f0 = lo * Math.pow(hi / lo, b / BARS), f1 = lo * Math.pow(hi / lo, (b + 1) / BARS);
+      var i0 = Math.max(1, Math.floor(f0 / hz)), i1 = Math.max(i0 + 1, Math.ceil(f1 / hz)), m = 0;
+      for (var k = i0; k < i1 && k < freq.length; k++) if (freq[k] > m) m = freq[k];
+      bands[b] = Math.pow(m / 255, 1.35);
+    }
+    var sum = 0;
+    for (var i = 0; i < wave.length; i += 4) { var d = (wave[i] - 128) / 128; sum += d * d; }
+    vitals.rms = Math.sqrt(sum / (wave.length / 4));
+  }
+
   function loop() {
     cancelAnimationFrame(raf);
     cancelAnimationFrame(settleRaf);
@@ -314,6 +330,7 @@
       var t = elapsed();
       analyser.getByteFrequencyData(freq);
       analyser.getByteTimeDomainData(wave);
+      shareLevels(freq, wave);                    // lets the glow on the page edges follow the same music
 
       var hot = t >= riserLen && t < riserLen + 0.7;
       if (t >= riserLen && !dropShown) {
