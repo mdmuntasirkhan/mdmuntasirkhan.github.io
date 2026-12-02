@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mdmuntasirkhan.github.io/sitemap.xml

@@ -35,6 +35,13 @@
     });
   });
 
+  /* ---------- 1c. Footer: keep the copyright year current ---------- */
+  var yearEl = document.getElementById("year");
+  if (yearEl) {
+    var now = new Date().getFullYear();
+    yearEl.textContent = now > 2026 ? "2026 to " + now : "2026";
+  }
+
   /* ---------- 2. Skill pack: a grid of items, red cells are skills I do not have yet ---------- */
   var SKILLS = [
     { code: "C++", name: "C++", type: "Language",

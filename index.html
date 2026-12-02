@@ -3,13 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Muntasir Khan Game Programmer Portfolio</title>
+  <title>Md Muntasir Khan | Game Programmer Portfolio</title>
   <meta name="description" content="Portfolio of Md Muntasir Khan, a game programming student at Humber College. C++, OpenGL, GLSL, HLSL and Unreal Engine 5.">
   <meta name="theme-color" content="#04070b">
+  <meta name="author" content="Md Muntasir Khan">
+  <link rel="canonical" href="https://mdmuntasirkhan.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Md Muntasir Khan">
+  <meta property="og:title" content="Md Muntasir Khan | Game Programmer Portfolio">
+  <meta property="og:description" content="Game programming student at Humber College. C++, OpenGL, GLSL, HLSL and Unreal Engine 5.">
+  <meta property="og:url" content="https://mdmuntasirkhan.github.io/">
+  <meta property="og:image" content="https://mdmuntasirkhan.github.io/img/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Md Muntasir Khan, game programmer, with a screenshot of Alpha Wing EX Remake.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Md Muntasir Khan | Game Programmer Portfolio">
+  <meta name="twitter:description" content="Game programming student at Humber College. C++, OpenGL, GLSL, HLSL and Unreal Engine 5.">
+  <meta name="twitter:image" content="https://mdmuntasirkhan.github.io/img/og-card.png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Md Muntasir Khan","url":"https://mdmuntasirkhan.github.io/","jobTitle":"Game Programmer","description":"Game programming student at Humber College, working in C++, OpenGL, GLSL, HLSL and Unreal Engine 5.","sameAs":["https://github.com/mdmuntasirkhan","https://www.linkedin.com/in/mdmuntasirkhan99/","https://artstation.com/muntasirkhan"]}
+  </script>
   <link rel="icon" type="image/png" href="favicon-64.png">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
   <a class="skip" href="#targets">Skip to projects</a>
@@ -68,8 +86,17 @@
         <p>Games I have built. Click a thumbnail to change the feed.</p>
       </header>
 
+      <div class="board" role="region" aria-label="Project status">
+        <p class="board-head"><span>PROJECT STATUS</span><span>UPDATED <time datetime="2026-12">DECEMBER 2026</time></span></p>
+        <ul>
+          <li><a href="#awex"><span class="badge near">Almost done</span><b>Alpha Wing EX Remake</b><small>Group project, ready to show in about 2 weeks</small></a></li>
+          <li><a href="#cube"><span class="badge live">In progress</span><b>Cube</b><small>Ongoing, expected to take 1 to 2 years</small></a></li>
+          <li><a href="#fakeos"><span class="badge done">Finished</span><b>Fake OS Desktop</b><small>School project, finished April 2026</small></a></li>
+        </ul>
+      </div>
+
       <!-- ALPHA WING -->
-      <article class="target" data-gallery>
+      <article class="target" id="awex" data-gallery>
         <div class="viewer">
           <figure class="feed" data-lock>
             <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br bb"></span>
@@ -92,7 +119,7 @@
             <div><dt>Role</dt><dd>Engine programmer, 3D modeler, sound</dd></div>
             <div><dt>Stack</dt><dd>C++, OpenGL, GLSL, SDL, ImGui</dd></div>
             <div><dt>Art</dt><dd>All 3D models made by me in Blender</dd></div>
-            <div><dt>Status</dt><dd>In development, branch <code>Muntasir</code></dd></div>
+            <div><dt>Status</dt><dd><span class="badge near">Almost done</span> Group project, ready to show in about 2 weeks. Branch <code>Muntasir</code></dd></div>
           </dl>
           <p>Built a 2.5D space shooter in C++ on a school-provided component framework, implementing an OpenGL rendering pipeline, physics, and collision systems.</p>
           <p>Lasers and missiles can lock onto enemies through a targeting reticle. Missiles steer with proportional navigation and pick a new target if theirs is destroyed.</p>
@@ -157,7 +184,7 @@
       </article>
 
       <!-- CUBE -->
-      <article class="target flip" data-gallery>
+      <article class="target flip" id="cube" data-gallery>
         <div class="viewer">
           <figure class="feed" data-lock>
             <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br bb"></span>
@@ -177,6 +204,7 @@
           <h3>CUBE</h3>
           <dl class="readout">
             <div><dt>Role</dt><dd>Programmer and designer</dd></div>
+            <div><dt>Status</dt><dd><span class="badge live">In progress</span> Ongoing, expected to take 1 to 2 years</dd></div>
             <div><dt>Stack</dt><dd>Unreal Engine 5.7, C++ only, HLSL, Slate UI</dd></div>
             <div><dt>Multiplayer</dt><dd>Up to 4 players, one hosts, over Steam</dd></div>
             <div class="warn"><dt>Art note</dt><dd>Textures and icons are AI-generated placeholders</dd></div>
@@ -188,8 +216,8 @@
         </div>
       </article>
 
-<!-- FAKE OS -->
-      <article class="target" data-gallery>
+      <!-- FAKE OS -->
+      <article class="target" id="fakeos" data-gallery>
         <div class="viewer">
           <figure class="feed" data-lock>
             <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br bb"></span>
@@ -212,6 +240,7 @@
           <h3>FAKE OS DESKTOP</h3>
           <dl class="readout">
             <div><dt>Course</dt><dd>Humber College project, March to April 2026</dd></div>
+            <div><dt>Status</dt><dd><span class="badge done">Finished</span> School project</dd></div>
             <div><dt>Stack</dt><dd>Unreal Engine, Blueprints only</dd></div>
             <div><dt>Apps</dt><dd>Lock screen, fake camera, fake browser, fake blue screen</dd></div>
           </dl>
@@ -227,6 +256,8 @@
         <h2>SKILL PACK</h2>
         <p>Every item shows where I used it. Red cells are skills I do not have yet and am working toward.</p>
       </header>
+
+      <noscript><p class="noscript">The skill grid needs JavaScript. My main skills: C++, Unreal Engine 5, OpenGL, GLSL, HLSL, SDL, Git, Blender and Ableton Live.</p></noscript>
 
       <div class="pack">
         <div class="grid-wrap">
@@ -309,7 +340,7 @@
     <!-- ABOUT -->
     <section id="about" class="sec wrap">
       <header class="sec-head">
-        <h2>ABOUT</h2>
+        <h2>ABOUT ME</h2>
         <p>The games that shaped me.</p>
       </header>
 
@@ -371,8 +402,34 @@
   </main>
 
   <footer class="foot">
-    <div class="wrap">
-      <p>Site code written with AI assistance. Screenshots are from my own games. Fonts: VT323 and Share Tech Mono, both under the SIL Open Font License. Player music by Enrico Sangiuliano.</p>
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <p class="foot-name">MD MUNTASIR KHAN</p>
+        <p>Game programmer in training. Greater Toronto Area, Canada.</p>
+        <p class="foot-open">Open to internship and co-op roles.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="#targets">Targets</a></li>
+          <li><a href="#pack">Skill pack</a></li>
+          <li><a href="#audio">Audio deck</a></li>
+          <li><a href="#about">About me</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2>Find me</h2>
+        <ul>
+          <li><a href="https://github.com/mdmuntasirkhan">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/mdmuntasirkhan99/">LinkedIn</a></li>
+          <li><a href="https://artstation.com/muntasirkhan">ArtStation</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap foot-base">
+      <p>&copy; <span id="year">2026</span> Md Muntasir Khan. All rights reserved. Last updated <time datetime="2026-12">December 2026</time>. <a href="#top">Back to top</a></p>
+      <p class="credits">Site code written with AI assistance. Screenshots are from my own games. The sky in Cube uses a NASA star map. Fonts: VT323 and Share Tech Mono, both under the SIL Open Font License. Player music by Enrico Sangiuliano. Bloodborne, FromSoftware and all other product names belong to their owners.</p>
     </div>
   </footer>
 
@@ -419,7 +476,7 @@
     </div>
   </aside>
 
-  <script src="js/main.js?v=6"></script>
+  <script src="js/main.js?v=7"></script>
   <script src="js/player.js?v=5"></script>
   <script src="js/contact.js?v=5"></script>
 </body>
