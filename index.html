@@ -27,7 +27,7 @@
   <link rel="icon" type="image/png" href="favicon-64.png">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=26">
+  <link rel="stylesheet" href="css/style.css?v=47">
 </head>
 <body>
   <canvas id="fx" aria-hidden="true"></canvas>
@@ -319,28 +319,24 @@
           <figure class="reel">
             <div class="reel-frame">
               <video controls preload="none" playsinline width="464" height="832" poster="img/dj-poster-krishno.webp" aria-label="Krishno, a Bangla and house remix, played on my decks"><source src="video/dj-krishno.mp4" type="video/mp4"></video>
-              <button type="button" class="reel-play" aria-label="Play Krishno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
             </div>
             <figcaption><b>Krishno</b><span>Bangla and house remix, 0:48</span></figcaption>
           </figure>
           <figure class="reel">
             <div class="reel-frame">
               <video controls preload="none" playsinline width="464" height="832" poster="img/dj-poster-locked-into-120bpm.webp" aria-label="Locked into 120 BPM, a house mix on my decks"><source src="video/dj-locked-into-120bpm.mp4" type="video/mp4"></video>
-              <button type="button" class="reel-play" aria-label="Play Locked into 120 BPM"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
             </div>
             <figcaption><b>Locked into 120 BPM</b><span>House mix, 1:30</span></figcaption>
           </figure>
           <figure class="reel">
             <div class="reel-frame">
               <video controls preload="none" playsinline width="464" height="832" poster="img/dj-poster-maula-mere-remix.webp" aria-label="Maula Mere remix on my decks"><source src="video/dj-maula-mere-remix.mp4" type="video/mp4"></video>
-              <button type="button" class="reel-play" aria-label="Play Maula Mere remix"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
             </div>
             <figcaption><b>Maula Mere remix</b><span>Remix, 1:06</span></figcaption>
           </figure>
           <figure class="reel">
             <div class="reel-frame">
               <video controls preload="none" playsinline width="464" height="832" poster="img/dj-poster-black-coffee-untrue.webp" aria-label="Untrue by Black Coffee, played on my decks"><source src="video/dj-black-coffee-untrue.mp4" type="video/mp4"></video>
-              <button type="button" class="reel-play" aria-label="Play Untrue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></button>
             </div>
             <figcaption><b>Black Coffee, Untrue</b><span>On my decks, 1:43</span></figcaption>
           </figure>
@@ -432,7 +428,7 @@
         <a class="qr-card" href="https://www.instagram.com/md.muntasir.khan/" target="_blank" rel="noopener">
           <img src="img/qr-instagram.svg" width="120" height="120" alt="QR code that opens my Instagram profile" loading="lazy">
           <span class="qr-text">
-            <span class="brand-badge bb-instagram"><img src="img/logo-instagram-white.png" alt="Instagram" height="30"></span>
+            <span class="brand-logo bl-instagram"><img src="img/logo-instagram.png" alt="Instagram" width="128" height="128"></span>
             <span class="qr-handle">@md.muntasir.khan</span>
             <small>Scan with your phone, or click</small>
           </span>
@@ -440,7 +436,7 @@
         <a class="qr-card" href="https://soundcloud.com/ratulk" target="_blank" rel="noopener">
           <img src="img/qr-soundcloud.svg" width="120" height="120" alt="QR code that opens my SoundCloud profile" loading="lazy">
           <span class="qr-text">
-            <span class="brand-badge bb-soundcloud"><img src="img/logo-soundcloud-white.png" alt="SoundCloud" width="480" height="60"></span>
+            <span class="brand-logo bl-soundcloud"><img src="img/logo-soundcloud-orange.png" alt="SoundCloud" width="480" height="60"></span>
             <span class="qr-handle">Muntasir Khan</span>
             <small>Scan with your phone, or click</small>
           </span>
@@ -448,7 +444,7 @@
         <a class="qr-card" href="https://discord.gg/9444p2Dm" target="_blank" rel="noopener">
           <img src="img/qr-discord.svg" width="120" height="120" alt="QR code that opens my Discord friend invite" loading="lazy">
           <span class="qr-text">
-            <span class="brand-badge bb-discord"><img src="img/logo-discord-white.png" alt="Discord" height="28"></span>
+            <span class="brand-logo bl-discord"><img src="img/logo-discord.png" alt="Discord" width="128" height="97"></span>
             <span class="qr-handle">ratulk</span>
             <small>Scan with your phone, or click</small>
           </span>
@@ -474,55 +470,123 @@
     </div>
     <div class="wrap foot-base">
       <p>&copy; <span id="year">2026</span> Md Muntasir Khan. All rights reserved. Last updated <time datetime="2026-12">December 2026</time>. <a href="#top">Back to top</a></p>
-      <p class="credits">Site code written with AI assistance. Screenshots are from my own games. The sky in Cube uses a NASA star map. Fonts: VT323 and Share Tech Mono, both under the SIL Open Font License. Player music by Enrico Sangiuliano. Bloodborne, FromSoftware and all other product names belong to their owners.</p>
+      <p class="credits">Site code written with AI assistance. Screenshots are from my own games. The sky in Cube uses a NASA star map. Fonts: VT323 and Share Tech Mono, both under the SIL Open Font License. Player music: Enrico Sangiuliano (deck A) and Redfield (deck B), both remixed by me. Bloodborne, FromSoftware and all other product names belong to their owners.</p>
     </div>
   </footer>
 
 
-  <!-- FLOATING PLAYER: riser, then the beat starts on the exact sample the riser ends -->
-  <aside class="player" id="player" aria-label="Music player" data-riser="audio/riser.mp3" data-beat="audio/beat.mp3" data-bpm="125.27" data-grid="0.3624">
-    <div class="pl-bar" aria-hidden="true"><i id="pl-fill"></i><b class="pl-mark" id="pl-mark"></b></div>
-    <div class="pl-main">
-      <div class="pl-screen" id="pl-screen">
-        <span class="pl-tag">OSCILLOSCOPE</span>
-        <canvas id="pl-scope" aria-hidden="true"></canvas>
-        <span class="pl-big" aria-hidden="true"><span class="ring-cue">CUE</span></span>
+  <!-- FLOATING PLAYER: two DJ decks and a mixer. Deck A plays the riser, then the beat starts on the exact sample the riser ends. Deck B plays Don't Worry. -->
+  <aside class="player" id="player" aria-label="DJ decks" data-peaks="audio/peaks.json" data-peaks-hi="audio/peaks-hi.json"
+         data-a-files="audio/riser.mp3,audio/beat.mp3" data-a-bpm="125.23" data-a-grid="0.358" data-a-total="138.5" data-a-drop="62.33"
+         data-b-files="audio/dont-worry-radio.mp3" data-b-bpm="124" data-b-grid="0.118" data-b-total="207.1">
+    <canvas class="dk-wave" id="dk-wave" role="img" aria-label="Waveforms of the two songs, deck A on top and deck B below. In the open view the top lanes scroll past a fixed line, and the thin lanes under them show the whole song. Click a thin lane to jump to that spot."></canvas>
+    <div class="dk-bar">
+      <div class="dk-mini" data-deck="a">
+        <button type="button" class="pp sm" aria-label="Play deck"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g-play" d="M7 4v16l13-8z"/><path class="g-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <i class="lamp" aria-hidden="true"></i>
+        <div class="mini-info"><span class="mini-top"><b>A</b> <span class="mini-name">HIDDEN T</span></span><span class="mini-bot"><span class="st">READY</span> <span class="mini-time"><b class="t-cur">0:00</b> / <span class="t-tot">0:00</span></span></span></div>
       </div>
-      <div class="pl-screen pl-eq">
-        <span class="pl-tag">EQUALIZER</span>
-        <canvas id="pl-eqc" aria-hidden="true"></canvas>
+      <div class="dk-mini" data-deck="b">
+        <button type="button" class="pp sm" aria-label="Play deck"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g-play" d="M7 4v16l13-8z"/><path class="g-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+        <i class="lamp" aria-hidden="true"></i>
+        <div class="mini-info"><span class="mini-top"><b>B</b> <span class="mini-name">DON'T WORRY</span></span><span class="mini-bot"><span class="st">READY</span> <span class="mini-time"><b class="t-cur">0:00</b> / <span class="t-tot">0:00</span></span></span></div>
       </div>
-      <div class="pl-row">
-        <button type="button" class="pl-btn icon main ring" id="pl-play" aria-label="Play">
-          <span class="ico-play" aria-hidden="true">CUE</span>
-          <svg class="ico-pause" viewBox="0 0 38 20" aria-hidden="true"><path d="M0 1.5v17L14 10z"/><path d="M17 20L23 0h2.2l-6 20z"/><path d="M27 1h4v18h-4zM33 1h4v18h-4z"/></svg>
-        </button>
-        <button type="button" class="pl-btn icon ring-sm" id="pl-restart" aria-label="Restart">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
-        </button>
-        <div class="pl-info">
-          <span class="pl-title"><span class="pl-name">AUDIO DECK</span> <i id="pl-state" aria-live="polite">READY</i></span>
-          <span class="pl-track">MUSIC BY ENRICO SANGIULIANO</span>
-        </div>
-        <span class="pl-time"><b id="pl-cur">0:00</b> / <span id="pl-tot">2:18</span></span>
-        <div class="pl-vol">
-          <span>VOL</span>
-          <div class="knob" id="pl-knob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="20" aria-valuemax="100" aria-valuenow="70" aria-valuetext="70 percent">
-            <svg viewBox="0 0 48 48" aria-hidden="true">
-              <path class="k-track" id="k-track" d=""/>
-              <path class="k-val" id="k-val" d=""/>
-              <circle class="k-body" cx="24" cy="24" r="13"/>
-              <line class="k-ptr" id="k-ptr" x1="24" y1="24" x2="24" y2="13"/>
-            </svg>
+      <span class="dk-ttl">AUDIO DECKS</span>
+      <div class="pl-vol"><span>VOL</span><div data-knob="master"></div></div>
+      <button type="button" class="pl-min" id="pl-min" aria-expanded="false" aria-controls="dk-full">OPEN DECKS</button>
+    </div>
+    <div class="dk-full" id="dk-full">
+      <div class="dk-top">
+        <div class="pl-screen"><span class="pl-tag">EQUALIZER A</span><canvas id="eq-a" aria-hidden="true"></canvas></div>
+        <div class="pl-screen"><span class="pl-tag">OSCILLOSCOPE</span><canvas id="pl-scope" aria-hidden="true"></canvas></div>
+        <div class="pl-screen"><span class="pl-tag">EQUALIZER B</span><canvas id="eq-b" aria-hidden="true"></canvas></div>
+      </div>
+      <div class="dk-main">
+        <section class="dk-deck" data-deck="a" aria-label="Deck A">
+          <div class="dk-screen">
+            <div class="scr-head"><i class="lamp" aria-hidden="true"></i><b>DECK A</b><span class="st" aria-live="polite">READY</span><span class="cue-at"></span><span class="air-txt">OFF AIR</span></div>
+            <div class="scr-body">
+              <div class="scr-time"><b class="t-cur">0:00</b><span>/ <span class="t-tot">0:00</span></span></div>
+              <div class="scr-song"><b class="dk-song">HIDDEN T</b><span class="dk-track">MUSIC BY ENRICO SANGIULIANO<br>REMIX BY MD MUNTASIR KHAN</span></div>
+              <div class="scr-bpm"><b class="bpm-val">125</b><small>BPM</small><span class="dk-key">G MINOR</span></div>
+            </div>
           </div>
+          <div class="dk-ctl">
+            <button type="button" class="cue" aria-label="Cue deck A" title="Paused: tap to set the cue point here, hold to play from it and let go to jump back. Playing: tap to jump back to the cue point."><span class="cue-txt" aria-hidden="true">CUE</span></button>
+            <button type="button" class="pp" aria-label="Play deck A" title="Play or pause. Press it while holding CUE to keep playing."><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g-play" d="M7 4v16l13-8z"/><path class="g-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+          </div>
+          <div class="jog">
+            <svg class="jog-ring" viewBox="0 0 160 160" aria-hidden="true">
+              <circle class="jr-track" cx="80" cy="80" r="76" pathLength="1"/>
+              <circle class="jr-val" cx="80" cy="80" r="76" pathLength="1" transform="rotate(180 80 80)"/>
+            </svg>
+            <div class="jog-plat" tabindex="0" role="slider" aria-label="Deck A jog wheel. Drag the middle to move through the song. While it plays, drag the outer edge to nudge the speed." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">
+              <i class="jog-mark"></i>
+            </div>
+            <div class="jog-cap" aria-hidden="true"><b class="bpm-val">125</b><small>BPM</small></div>
+          </div>
+          <div class="dk-tempo" role="group" aria-label="Deck A tempo">
+            <span class="tp-lbl">TEMPO</span>
+            <div class="tslider" tabindex="0" role="slider" aria-orientation="vertical" aria-label="Deck A tempo. Up is one BPM faster, down is one BPM slower." aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0" aria-valuetext="">
+              <span class="ts-l ts-up">+1</span><span class="ts-l ts-mid">0</span><span class="ts-l ts-dn">-1</span>
+              <i class="ts-track" aria-hidden="true"></i><i class="ts-cap" aria-hidden="true"></i>
+            </div>
+          </div>
+        </section>
+        <div class="dk-mix" role="group" aria-label="Mixer">
+          <span class="mx-lbl" style="grid-area:cha">CH A</span>
+          <div class="mx-cell mx-vol" style="grid-area:vol"><div data-knob="master"></div><small>VOL</small></div>
+          <span class="mx-lbl" style="grid-area:chb">CH B</span>
+          <div class="mx-cell" style="grid-area:ahi"><div data-eq="hi" data-ch="a"></div></div>
+          <span class="mx-lbl mx-band" style="grid-area:lhi">HI</span>
+          <div class="mx-cell" style="grid-area:bhi"><div data-eq="hi" data-ch="b"></div></div>
+          <div class="mx-cell" style="grid-area:amid"><div data-eq="mid" data-ch="a"></div></div>
+          <span class="mx-lbl mx-band" style="grid-area:lmid">MID</span>
+          <div class="mx-cell" style="grid-area:bmid"><div data-eq="mid" data-ch="b"></div></div>
+          <div class="mx-cell" style="grid-area:alo"><div data-eq="lo" data-ch="a"></div></div>
+          <span class="mx-lbl mx-band" style="grid-area:llo">LOW</span>
+          <div class="mx-cell" style="grid-area:blo"><div data-eq="lo" data-ch="b"></div></div>
+          <div class="mx-cell mx-f" style="grid-area:fa"><div data-fader="a"></div></div>
+          <div class="mx-cell mx-f" style="grid-area:fb"><div data-fader="b"></div></div>
+          <div class="mx-xf" style="grid-area:xf"><span>A</span><div data-fader="x"></div><span>B</span></div>
         </div>
-        <button type="button" class="pl-min" id="pl-min" aria-expanded="true" aria-label="Minimize player">HIDE</button>
+        <section class="dk-deck" data-deck="b" aria-label="Deck B">
+          <div class="dk-screen">
+            <div class="scr-head"><i class="lamp" aria-hidden="true"></i><b>DECK B</b><span class="st" aria-live="polite">READY</span><span class="cue-at"></span><span class="air-txt">OFF AIR</span></div>
+            <div class="scr-body">
+              <div class="scr-time"><b class="t-cur">0:00</b><span>/ <span class="t-tot">0:00</span></span></div>
+              <div class="scr-song"><b class="dk-song">DON'T WORRY</b><span class="dk-track">MUSIC BY REDFIELD<br>REMIX BY MD MUNTASIR KHAN</span></div>
+              <div class="scr-bpm"><b class="bpm-val">124</b><small>BPM</small><span class="dk-key">G MINOR</span></div>
+            </div>
+          </div>
+          <div class="dk-ctl">
+            <button type="button" class="cue" aria-label="Cue deck B" title="Paused: tap to set the cue point here, hold to play from it and let go to jump back. Playing: tap to jump back to the cue point."><span class="cue-txt" aria-hidden="true">CUE</span></button>
+            <button type="button" class="pp" aria-label="Play deck B" title="Play or pause. Press it while holding CUE to keep playing."><svg viewBox="0 0 24 24" aria-hidden="true"><path class="g-play" d="M7 4v16l13-8z"/><path class="g-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+          </div>
+          <div class="jog">
+            <svg class="jog-ring" viewBox="0 0 160 160" aria-hidden="true">
+              <circle class="jr-track" cx="80" cy="80" r="76" pathLength="1"/>
+              <circle class="jr-val" cx="80" cy="80" r="76" pathLength="1" transform="rotate(180 80 80)"/>
+            </svg>
+            <div class="jog-plat" tabindex="0" role="slider" aria-label="Deck B jog wheel. Drag the middle to move through the song. While it plays, drag the outer edge to nudge the speed." aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00">
+              <i class="jog-mark"></i>
+            </div>
+            <div class="jog-cap" aria-hidden="true"><b class="bpm-val">124</b><small>BPM</small></div>
+          </div>
+          <div class="dk-tempo" role="group" aria-label="Deck B tempo">
+            <span class="tp-lbl">TEMPO</span>
+            <div class="tslider" tabindex="0" role="slider" aria-orientation="vertical" aria-label="Deck B tempo. Up is one BPM faster, down is one BPM slower." aria-valuemin="-1" aria-valuemax="1" aria-valuenow="0" aria-valuetext="">
+              <span class="ts-l ts-up">+1</span><span class="ts-l ts-mid">0</span><span class="ts-l ts-dn">-1</span>
+              <i class="ts-track" aria-hidden="true"></i><i class="ts-cap" aria-hidden="true"></i>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   </aside>
 
-  <script src="js/main.js?v=8"></script>
-  <script src="js/player.js?v=6"></script>
+  <script src="js/main.js?v=10"></script>
+  <script src="js/player.js?v=31"></script>
   <script src="js/contact.js?v=5"></script>
   <script src="js/fluid.js?v=1" defer></script>
 </body>
