@@ -9,7 +9,7 @@
   <link rel="icon" type="image/png" href="favicon-64.png">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
   <a class="skip" href="#targets">Skip to projects</a>
@@ -103,30 +103,58 @@
         </div>
       </article>
 
-      <!-- ALPHA WING: MAKING OF -->
-      <section class="making" aria-labelledby="making-h">
-        <h3 id="making-h">FROM BLENDER TO THE GAME</h3>
-        <p class="making-note">Every model in Alpha Wing started as a plain grey shape in Blender. Click a picture to see it bigger.</p>
-        <ul class="model-grid">
-          <li><a href="img/awex-model-ship1.webp"><img src="img/awex-model-ship1.webp" width="1000" height="750" loading="lazy" alt="Player ship, first view, shown as a plain grey model in Blender."></a><span>Player ship, first view</span></li>
-          <li><a href="img/awex-model-ship2.webp"><img src="img/awex-model-ship2.webp" width="1000" height="750" loading="lazy" alt="Player ship, second view, shown as a plain grey model in Blender."></a><span>Player ship, second view</span></li>
-          <li><a href="img/awex-model-missile.webp"><img src="img/awex-model-missile.webp" width="1000" height="750" loading="lazy" alt="Missile, shown as a plain grey model in Blender."></a><span>Missile</span></li>
-          <li><a href="img/awex-model-bot1.webp"><img src="img/awex-model-bot1.webp" width="1000" height="750" loading="lazy" alt="Enemy bot 1, shown as a plain grey model in Blender."></a><span>Enemy bot 1</span></li>
-          <li><a href="img/awex-model-bot2.webp"><img src="img/awex-model-bot2.webp" width="1000" height="750" loading="lazy" alt="Enemy bot 2, shown as a plain grey model in Blender."></a><span>Enemy bot 2</span></li>
-          <li><a href="img/awex-model-asteroid.webp"><img src="img/awex-model-asteroid.webp" width="1000" height="750" loading="lazy" alt="Asteroid, shown as a plain grey model in Blender."></a><span>Asteroid</span></li>
-          <li><a href="img/awex-model-beacon.webp"><img src="img/awex-model-beacon.webp" width="1000" height="750" loading="lazy" alt="Satellite beacon, shown as a plain grey model in Blender."></a><span>Satellite beacon</span></li>
-          <li><a href="img/awex-model-spider.webp"><img src="img/awex-model-spider.webp" width="1000" height="750" loading="lazy" alt="Spider boss, rigged for animation, shown as a plain grey model in Blender."></a><span>Spider boss, rigged for animation</span></li>
-        </ul>
+      <!-- ALPHA WING: BLENDER MODELS -->
+      <article class="target flip" data-gallery>
+        <div class="viewer">
+          <figure class="feed" data-lock>
+            <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br bb"></span>
+            <span class="lock-tag">AF LOCK</span>
+            <img class="main" src="img/awex-model-ship1.webp" width="1280" height="800" alt="The player ship, first view, a plain grey model in Blender.">
+            <figcaption class="cap">Player ship, first view</figcaption>
+          </figure>
+          <div class="thumbs" role="group" aria-label="Blender models">
+            <button type="button" aria-pressed="true" data-src="img/awex-model-ship1.webp" data-alt="The player ship, first view, a plain grey model in Blender." data-cap="Player ship, first view"><img src="img/awex-model-ship1.webp" alt="" width="160" height="100" loading="lazy"></button>
+            <button type="button" aria-pressed="false" data-src="img/awex-model-ship2.webp" data-alt="The player ship, second view, a plain grey model in Blender." data-cap="Player ship, second view"><img src="img/awex-model-ship2.webp" alt="" width="160" height="100" loading="lazy"></button>
+            <button type="button" aria-pressed="false" data-src="img/awex-model-missile.webp" data-alt="The missile, a plain grey model in Blender." data-cap="Missile"><img src="img/awex-model-missile.webp" alt="" width="160" height="100" loading="lazy"></button>
+            <button type="button" aria-pressed="false" data-src="img/awex-model-bot1.webp" data-alt="Enemy bot 1, a plain grey model in Blender." data-cap="Enemy bot 1"><img src="img/awex-model-bot1.webp" alt="" width="160" height="100" loading="lazy"></button>
+            <button type="button" aria-pressed="false" data-src="img/awex-model-bot2.webp" data-alt="Enemy bot 2, a plain grey model in Blender." data-cap="Enemy bot 2"><img src="img/awex-model-bot2.webp" alt="" width="160" height="100" loading="lazy"></button>
+            <button type="button" aria-pressed="false" data-src="img/awex-model-asteroid.webp" data-alt="The asteroid, a plain grey model in Blender." data-cap="Asteroid"><img src="img/awex-model-asteroid.webp" alt="" width="160" height="100" loading="lazy"></button>
+            <button type="button" aria-pressed="false" data-src="img/awex-model-beacon.webp" data-alt="The satellite beacon, a plain grey model in Blender." data-cap="Satellite beacon"><img src="img/awex-model-beacon.webp" alt="" width="160" height="100" loading="lazy"></button>
+            <button type="button" aria-pressed="false" data-src="img/awex-model-spider.webp" data-alt="The spider boss with its bones (rig) in Blender." data-cap="Spider boss, rigged for animation"><img src="img/awex-model-spider.webp" alt="" width="160" height="100" loading="lazy"></button>
+          </div>
+        </div>
 
-        <h4>Gameplay clips</h4>
-        <ul class="clip-grid">
-          <li><video controls preload="metadata" playsinline src="video/level-1.mp4" aria-label="Level 1"></video><span>Level 1</span></li>
-          <li><video controls preload="metadata" playsinline src="video/level-1-mid.mp4" aria-label="Level 1, middle"></video><span>Level 1, middle</span></li>
-          <li><video controls preload="metadata" playsinline src="video/shield-discharge.mp4" aria-label="Shield discharge"></video><span>Shield discharge</span></li>
-          <li><video controls preload="metadata" playsinline src="video/spider-boss-entrance.mp4" aria-label="Spider boss entrance"></video><span>Spider boss entrance</span></li>
-          <li><video controls preload="metadata" playsinline src="video/spider-boss-over.mp4" aria-label="Spider boss over"></video><span>Spider boss over</span></li>
-        </ul>
-      </section>
+        <div class="info">
+          <h3>FROM BLENDER TO THE GAME</h3>
+          <p>Every model in Alpha Wing started as a plain grey shape in Blender. These are the ships, the missile, the enemies, the asteroid, the satellite beacon and the spider boss with its bones.</p>
+          <p>Click a thumbnail to look at it bigger.</p>
+        </div>
+      </article>
+
+      <!-- ALPHA WING: GAMEPLAY CLIPS -->
+      <article class="target" data-video-gallery>
+        <div class="viewer">
+          <figure class="feed" data-lock>
+            <span class="br tl"></span><span class="br tr"></span><span class="br bl"></span><span class="br bb"></span>
+            <span class="lock-tag">REC</span>
+            <video class="main-video" controls preload="none" playsinline poster="img/clip-level-1.webp" src="video/level-1.mp4" aria-label="Level 1"></video>
+            <figcaption class="cap">Level 1</figcaption>
+          </figure>
+          <div class="thumbs" role="group" aria-label="Gameplay clips">
+            <button type="button" aria-pressed="true" data-src="video/level-1.mp4" data-poster="img/clip-level-1.webp" data-cap="Level 1"><img src="img/clip-level-1.webp" alt="" width="160" height="100" loading="lazy"></button>
+            <button type="button" aria-pressed="false" data-src="video/level-1-mid.mp4" data-poster="img/clip-level-1-mid.webp" data-cap="Level 1, middle"><img src="img/clip-level-1-mid.webp" alt="" width="160" height="100" loading="lazy"></button>
+            <button type="button" aria-pressed="false" data-src="video/shield-discharge.mp4" data-poster="img/clip-shield-discharge.webp" data-cap="Shield discharge"><img src="img/clip-shield-discharge.webp" alt="" width="160" height="100" loading="lazy"></button>
+            <button type="button" aria-pressed="false" data-src="video/spider-boss-entrance.mp4" data-poster="img/clip-spider-boss-entrance.webp" data-cap="Spider boss entrance"><img src="img/clip-spider-boss-entrance.webp" alt="" width="160" height="100" loading="lazy"></button>
+            <button type="button" aria-pressed="false" data-src="video/spider-boss-over.mp4" data-poster="img/clip-spider-boss-over.webp" data-cap="Spider boss over"><img src="img/clip-spider-boss-over.webp" alt="" width="160" height="100" loading="lazy"></button>
+          </div>
+        </div>
+
+        <div class="info">
+          <h3>GAMEPLAY CLIPS</h3>
+          <p>Short recordings from Alpha Wing EX Remake: the first level, the shield, and the spider boss.</p>
+          <p>Click a clip to play it. Only one plays at a time.</p>
+        </div>
+      </article>
 
       <!-- CUBE -->
       <article class="target flip" data-gallery>
@@ -391,7 +419,7 @@
     </div>
   </aside>
 
-  <script src="js/main.js?v=5"></script>
+  <script src="js/main.js?v=6"></script>
   <script src="js/player.js?v=5"></script>
   <script src="js/contact.js?v=5"></script>
 </body>

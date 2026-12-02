@@ -16,6 +16,25 @@
     });
   });
 
+  /* ---------- 1b. Video gallery: one player, click a thumbnail to switch clips ---------- */
+  document.querySelectorAll("[data-video-gallery]").forEach(function (box) {
+    var video = box.querySelector("video.main-video");
+    var cap = box.querySelector(".cap");
+    var thumbs = box.querySelectorAll(".thumbs button");
+    thumbs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        video.pause();
+        video.poster = btn.dataset.poster;
+        video.src = btn.dataset.src;
+        video.setAttribute("aria-label", btn.dataset.cap);
+        cap.textContent = btn.dataset.cap;
+        thumbs.forEach(function (b) { b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+        var p = video.play();
+        if (p && p.catch) { p.catch(function () {}); }
+      });
+    });
+  });
+
   /* ---------- 2. Skill pack: a grid of items, red cells are skills I do not have yet ---------- */
   var SKILLS = [
     { code: "C++", name: "C++", type: "Language",
