@@ -261,17 +261,27 @@ code { font-family: var(--font-body); color: var(--mint); }
 .about { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem; align-items: start; }
 .about-text { font-size: 1.15rem; line-height: 1.8; padding: 1.2rem 1.4rem; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--mint); margin: 0; }
 @media (max-width: 860px) { .about { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; } }
-/* my photo sits at the top left of the story, and the text wraps around it */
-.about-text { display: flow-root; }
-.about-photo { float: left; margin: .25rem 1.6rem .8rem .2rem; position: relative; width: 190px; }
-.about-photo img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--mint); }
-.about-photo::before, .about-photo::after { content: ""; position: absolute; width: 16px; height: 16px; border: 2px solid var(--teal); pointer-events: none; }
-.about-photo::before { top: -5px; right: -5px; border-left: 0; border-bottom: 0; }
-.about-photo::after { bottom: -5px; right: -5px; border-left: 0; border-top: 0; }
+/* my photo sits at the top left of the story and is as tall as the first paragraph beside it, so there is no gap under it */
+.about-text { display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 1.7rem; row-gap: 1em; align-items: stretch; }
+.about-photo { grid-row: 1; grid-column: 1; margin: 0; position: relative; display: flex; }
+.about-text > p:first-of-type { grid-row: 1; grid-column: 2; margin: 0; align-self: center; }
+.about-text > p:last-of-type { grid-column: 1 / -1; }
+.about-photo img { display: block; width: 100%; height: 100%; min-height: 210px; object-fit: cover; background: var(--panel); border: 1px solid var(--line); }
+/* four corner brackets, one on each corner of the photo */
+.about-photo::before { content: ""; position: absolute; inset: -6px; pointer-events: none; background:
+  linear-gradient(var(--teal), var(--teal)) top left / 16px 2px no-repeat, linear-gradient(var(--teal), var(--teal)) top left / 2px 16px no-repeat,
+  linear-gradient(var(--teal), var(--teal)) top right / 16px 2px no-repeat, linear-gradient(var(--teal), var(--teal)) top right / 2px 16px no-repeat,
+  linear-gradient(var(--teal), var(--teal)) bottom left / 16px 2px no-repeat, linear-gradient(var(--teal), var(--teal)) bottom left / 2px 16px no-repeat,
+  linear-gradient(var(--teal), var(--teal)) bottom right / 16px 2px no-repeat, linear-gradient(var(--teal), var(--teal)) bottom right / 2px 16px no-repeat; }
 /* the favorites list stands on its own, with a small label so it is clear these are games I like */
 .fav-title { margin: 0 0 .6rem; font-size: .8rem; letter-spacing: .14em; color: var(--teal); }
 .about-fav .readout > div { grid-template-columns: 5.5rem 1fr; }
-@media (max-width: 860px) { .about-photo { float: none; width: min(100%, 240px); margin: 0 auto 1.2rem; } }
+@media (max-width: 860px) {
+  .about-text { grid-template-columns: minmax(0, 1fr); }
+  .about-photo { grid-column: 1; grid-row: auto; width: min(100%, 240px); margin: 0 auto .4rem; }
+  .about-photo img { height: auto; aspect-ratio: 1; min-height: 0; }
+  .about-text > p:first-of-type { grid-row: auto; grid-column: 1; align-self: auto; }
+}
 
 /* ---- Status badges and the project status board ---- */
 .badge { display: inline-block; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; padding: .08rem .5rem; border: 1px solid currentColor; margin-right: .4rem; white-space: nowrap; }
