@@ -311,3 +311,19 @@ code { font-family: var(--font-body); color: var(--mint); }
 .mail-actions { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; }
 .mail-actions .btn { font: inherit; cursor: pointer; }
 .mail-note { color: var(--dim); font-size: .85rem; margin-top: .9rem; }
+
+/* ---- Alpha Wing making-of: model pictures and clips ---- */
+.making { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.making h3 { margin: 0 0 .4rem; }
+.making h4 { margin: 2rem 0 .8rem; color: var(--dim); text-transform: uppercase; letter-spacing: .1em; font-size: .85rem; font-weight: normal; }
+.making-note { color: var(--dim); margin: 0 0 1.2rem; }
+.model-grid, .clip-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+.model-grid { grid-template-columns: repeat(4, 1fr); }
+.clip-grid { grid-template-columns: repeat(3, 1fr); }
+.model-grid li, .clip-grid li { background: var(--panel); border: 1px solid var(--line); padding: 6px; }
+.model-grid li:hover { border-color: var(--mint); }
+.model-grid a { display: block; line-height: 0; }
+.model-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.clip-grid video { width: 100%; aspect-ratio: 16 / 9; background: #000; display: block; }
+.model-grid span, .clip-grid span { display: block; padding: .5rem .3rem .2rem; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+@media (max-width: 860px) { .model-grid { grid-template-columns: repeat(2, 1fr); } .clip-grid { grid-template-columns: 1fr; } }
