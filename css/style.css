@@ -313,7 +313,7 @@ code { font-family: var(--font-body); color: var(--mint); }
 .mail-note { color: var(--dim); font-size: .85rem; margin-top: .9rem; }
 
 /* ---- Alpha Wing making-of: model pictures and clips ---- */
-.making { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.making { margin: 2.5rem 0 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 .making h3 { margin: 0 0 .4rem; }
 .making h4 { margin: 2rem 0 .8rem; color: var(--dim); text-transform: uppercase; letter-spacing: .1em; font-size: .85rem; font-weight: normal; }
 .making-note { color: var(--dim); margin: 0 0 1.2rem; }
