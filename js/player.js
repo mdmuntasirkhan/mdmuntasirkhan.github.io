@@ -24,6 +24,7 @@
   var cvScope = document.getElementById("pl-scope"), gScope = cvScope.getContext("2d");
   var cvWave = document.getElementById("dk-wave"), gWave = cvWave.getContext("2d");
   var btnToggle = document.getElementById("pl-min");
+  var navDj = document.getElementById("nav-dj");          // the orange DJ player entry in the top nav
 
   var ctx = null, bus = null, masterAn = null, masterGain = null, limiter = null;
   var VMIN = 20, VMAX = 100, volume = 80;        // master volume knob, it never goes below VMIN
@@ -1002,6 +1003,7 @@
     root.classList.toggle("open", open);
     btnToggle.setAttribute("aria-expanded", open ? "true" : "false");
     btnToggle.textContent = open ? "HIDE DECKS" : "OPEN DECKS";
+    if (navDj) { navDj.setAttribute("aria-expanded", open ? "true" : "false"); navDj.title = open ? "Hide the DJ decks" : "Open the DJ decks"; }
     try { sessionStorage.setItem("decksOpen", open ? "1" : "0"); } catch (e) { /* storage blocked */ }
     if (open) { decks.forEach(function (d) { d.prefetch().catch(function () { d.raw = null; }); }); if (typeof loadHi === "function") loadHi(); }
     dockHeight();
@@ -1009,6 +1011,14 @@
     requestAnimationFrame(function () { if (!raf) drawIdle(); dockHeight(); });
   }
   btnToggle.addEventListener("click", function () { setOpen(!root.classList.contains("open"), true); });
+  if (navDj) navDj.addEventListener("click", function () {
+    if (window.innerWidth >= 1100) { setOpen(!root.classList.contains("open"), true); return; }
+    // small screens only have the slim bar: scroll to the DJ section and light the bar up for a moment
+    var s = document.getElementById("audio");
+    if (s) s.scrollIntoView({ behavior: "smooth", block: "start" });
+    root.classList.remove("flash"); void root.offsetWidth; root.classList.add("flash");
+    setTimeout(function () { root.classList.remove("flash"); }, 1700);
+  });
   var saved = null;
   try { saved = sessionStorage.getItem("decksOpen"); } catch (e) { /* storage blocked */ }
   setOpen(saved === "1" && window.innerWidth >= 1100);
