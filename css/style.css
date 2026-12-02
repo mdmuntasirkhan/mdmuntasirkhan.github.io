@@ -338,7 +338,7 @@ code { font-family: var(--font-body); color: var(--mint); }
 .noscript { color: var(--amber); }
 
 /* ---- Footer ---- */
-.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 2rem; padding-bottom: 1.6rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--line); }
+.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; padding-bottom: 1.6rem; margin-bottom: 1.2rem; border-bottom: 1px solid var(--line); }
 .foot h2 { margin: 0 0 .6rem; font-family: var(--font-body); font-weight: normal; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
 .foot a { color: var(--text); }
@@ -358,3 +358,16 @@ code { font-family: var(--font-body); color: var(--mint); }
 .lost .actions { margin-top: 1.8rem; }
 .foot nav a, .foot ul a { text-decoration: none; }
 .foot nav a:hover, .foot ul a:hover { text-decoration: underline; }
+
+/* ---- Find me: two separate scan-or-click cards ---- */
+.find { padding-bottom: 1.8rem; margin-bottom: 1.6rem; border-bottom: 1px solid var(--line); }
+.find-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 1.5rem; }
+.qr-card { display: flex; align-items: center; gap: 1.2rem; padding: 1rem; background: var(--panel); border: 1px solid var(--line); text-decoration: none; color: var(--text); transition: border-color .15s, background .15s; }
+.qr-card:hover, .qr-card:focus-visible { border-color: var(--mint); background: var(--panel-hi); color: var(--text); text-decoration: none; }
+.qr-card img { flex: none; width: 120px; height: 120px; display: block; }
+.qr-text { display: grid; gap: .3rem; }
+.qr-text b { font-family: var(--font-display); font-weight: normal; font-size: 1.5rem; letter-spacing: .08em; color: var(--text); }
+.qr-handle { color: var(--teal); overflow-wrap: anywhere; }
+.qr-text small { color: var(--dim); font-size: .78rem; }
+@media (max-width: 860px) { .find-cards { grid-template-columns: 1fr; gap: 1rem; } }
+@media (max-width: 700px) { .qr-card img { display: none; } .qr-text small { display: none; } }
